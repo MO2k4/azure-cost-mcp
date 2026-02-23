@@ -1,5 +1,7 @@
 # azure-cost-mcp
 
+![CI](https://github.com/MO2k4/azure-cost-mcp/actions/workflows/ci.yml/badge.svg)
+
 An MCP server that gives Claude live access to Azure pricing and cost data — retail prices, VM comparisons, reservation analysis, architecture estimates, and actual subscription spend.
 
 ## What it does
