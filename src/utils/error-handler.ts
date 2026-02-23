@@ -15,9 +15,8 @@ export function handleAuthError(error: unknown): string {
   const err = error as StatusError;
   if (err.status === 401 || err.status === 403) {
     return (
-      `Authentication failed. Ensure these environment variables are set:\n` +
-      `  AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_SUBSCRIPTION_ID\n` +
-      `The service principal needs the "Cost Management Reader" role.`
+      `Authentication failed. Run 'az login' or set AZURE_TENANT_ID, AZURE_CLIENT_ID, ` +
+      `AZURE_CLIENT_SECRET.\nThe account needs the "Cost Management Reader" role.`
     );
   }
   return handleApiError(error);

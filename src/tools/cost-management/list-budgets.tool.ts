@@ -27,9 +27,8 @@ interface BudgetEntry {
 }
 
 const AUTH_MISSING =
-  `Cost Management credentials not configured. Set these environment variables:\n` +
-  `  AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_SUBSCRIPTION_ID\n` +
-  `The service principal needs the "Cost Management Reader" role.`;
+  `No Azure subscription configured. Set AZURE_SUBSCRIPTION_ID or run 'az login'.\n` +
+  `The account needs the "Cost Management Reader" role on the subscription.`;
 
 function getBudgetStatus(currentSpend: number, amount: number): BudgetStatus {
   const pct = currentSpend / amount;

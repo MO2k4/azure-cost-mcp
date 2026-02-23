@@ -8,7 +8,7 @@ import { getForecast } from '../../clients/cost-management.client.js';
 import { getForecastHandler } from './get-forecast.tool.js';
 
 const mockGet = vi.mocked(getForecast);
-const config = { tenantId: 't', clientId: 'c', clientSecret: 's', subscriptionId: 'sub-1' };
+const config = { subscriptionId: 'sub-1' };
 
 describe('getForecastHandler', () => {
   beforeEach(() => mockGet.mockReset());
@@ -26,7 +26,7 @@ describe('getForecastHandler', () => {
 
   it('returns setup instructions when config is null', async () => {
     const result = await getForecastHandler({ timeframe: 'MonthToDate' }, null);
-    expect(result).toContain('AZURE_TENANT_ID');
+    expect(result).toContain('AZURE_SUBSCRIPTION_ID');
   });
 
   it('returns no-data message when rows are empty', async () => {
