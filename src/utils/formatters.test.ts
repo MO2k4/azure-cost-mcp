@@ -23,4 +23,17 @@ describe('formatAsMarkdown', () => {
     const result = formatAsMarkdown([{ a: '1' }], { summary: '1 result found' });
     expect(result).toContain('1 result found');
   });
+
+  it('returns _No results_ for empty array with no summary', () => {
+    expect(formatAsMarkdown([])).toBe('_No results_');
+  });
+
+  it('returns summary text for empty array with summary', () => {
+    expect(formatAsMarkdown([], { summary: 'Nothing here' })).toBe('_Nothing here_');
+  });
+
+  it('omits summary line when not provided', () => {
+    const result = formatAsMarkdown([{ a: '1' }]);
+    expect(result).not.toContain('_');
+  });
 });
