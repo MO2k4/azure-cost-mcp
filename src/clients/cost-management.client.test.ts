@@ -33,7 +33,7 @@ describe('queryUsage', () => {
       json: async () => mockQueryResult,
     });
     const { queryUsage } = await import('./cost-management.client.js');
-    const config = { tenantId: 't', clientId: 'c', clientSecret: 's', subscriptionId: 'sub-1' };
+    const config = { subscriptionId: 'sub-1' };
     const rows = await queryUsage(config, {
       type: 'ActualCost',
       timeframe: 'MonthToDate',

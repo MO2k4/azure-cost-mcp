@@ -10,7 +10,7 @@ export async function queryUsage(
   config: CostManagementConfig,
   body: QueryBody
 ): Promise<NormalizedCostRow[]> {
-  const token = await getAccessToken(config);
+  const token = await getAccessToken();
   const url = `${COST_MGMT_API_BASE}/subscriptions/${config.subscriptionId}/providers/Microsoft.CostManagement/query?api-version=2023-11-01`;
   const response = await fetch(url, {
     method: 'POST',
@@ -30,7 +30,7 @@ export async function getForecast(
   config: CostManagementConfig,
   body: QueryBody
 ): Promise<NormalizedCostRow[]> {
-  const token = await getAccessToken(config);
+  const token = await getAccessToken();
   const url = `${COST_MGMT_API_BASE}/subscriptions/${config.subscriptionId}/providers/Microsoft.CostManagement/forecast?api-version=2023-11-01`;
   const response = await fetch(url, {
     method: 'POST',
@@ -50,7 +50,7 @@ export async function listBudgets(
   config: CostManagementConfig,
   resourceGroup?: string
 ): Promise<NormalizedCostRow[]> {
-  const token = await getAccessToken(config);
+  const token = await getAccessToken();
   const scope = resourceGroup
     ? `subscriptions/${config.subscriptionId}/resourceGroups/${resourceGroup}`
     : `subscriptions/${config.subscriptionId}`;
