@@ -4,9 +4,9 @@
 
 Two artifacts, distinct responsibilities:
 
-| Artifact | Purpose |
-|---|---|
-| MCP server (`src/`) | Live API calls — retail prices + cost management |
+| Artifact                                           | Purpose                                              |
+| -------------------------------------------------- | ---------------------------------------------------- |
+| MCP server (`src/`)                                | Live API calls — retail prices + cost management     |
 | Companion skill (`~/.claude/skills/azure-cost.md`) | Reasoning patterns, tool routing, output conventions |
 
 ## Source Layout
@@ -76,10 +76,14 @@ if (!config.costManagement) {
 
 ## APIs
 
-| Group | Base URL | Auth |
-|---|---|---|
-| Retail Prices | `https://prices.azure.com/api/retail/prices` | None |
-| Cost Management | `https://management.azure.com` | Azure AD (MSAL client credentials) |
+| Group           | Base URL                                     | Auth                               |
+| --------------- | -------------------------------------------- | ---------------------------------- |
+| Retail Prices   | `https://prices.azure.com/api/retail/prices` | None                               |
+| Cost Management | `https://management.azure.com`               | Azure AD (MSAL client credentials) |
+
+## Zod v4 Note
+
+Using Zod v4. The implementation plan examples use `.strict()` which still works but is deprecated — prefer `z.strictObject({...})` instead. All other patterns (`z.object`, `z.string`, `z.infer`, `.parse()`) are unchanged from v3.
 
 ## Companion Skill
 
