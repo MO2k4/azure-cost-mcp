@@ -18,7 +18,7 @@ const SearchPricesSchema = z.strictObject({
   response_format: z.enum(['markdown', 'json']).optional().default('markdown'),
 });
 
-type SearchPricesParams = z.infer<typeof SearchPricesSchema>;
+type SearchPricesParams = z.input<typeof SearchPricesSchema>;
 
 export async function searchPricesHandler(params: SearchPricesParams): Promise<string> {
   try {

@@ -10,7 +10,7 @@ const Schema = z.strictObject({
   response_format: z.enum(['markdown', 'json']).optional().default('markdown'),
 });
 
-type Params = z.infer<typeof Schema>;
+type Params = z.input<typeof Schema>;
 
 type BudgetStatus = 'CRITICAL' | 'WARNING' | 'OK';
 

@@ -22,8 +22,8 @@ const Schema = z.strictObject({
   response_format: z.enum(['markdown', 'json']).optional().default('markdown'),
 });
 
-type Params = z.infer<typeof Schema>;
-type Component = z.infer<typeof ComponentSchema>;
+type Params = z.input<typeof Schema>;
+type Component = z.input<typeof ComponentSchema>;
 
 type Confidence = 'HIGH' | 'MEDIUM' | 'LOW';
 
