@@ -9,7 +9,7 @@ import { queryCostsHandler } from './query-costs.tool.js';
 
 const mockQuery = vi.mocked(queryUsage);
 
-const config = { tenantId: 't', clientId: 'c', clientSecret: 's', subscriptionId: 'sub-1' };
+const config = { subscriptionId: 'sub-1' };
 
 describe('queryCostsHandler', () => {
   beforeEach(() => mockQuery.mockReset());
@@ -28,7 +28,7 @@ describe('queryCostsHandler', () => {
 
   it('returns setup instructions when config is null', async () => {
     const result = await queryCostsHandler({ timeframe: 'MonthToDate' }, null);
-    expect(result).toContain('AZURE_TENANT_ID');
+    expect(result).toContain('AZURE_SUBSCRIPTION_ID');
   });
 
   it('builds correct query body with groupBy', async () => {

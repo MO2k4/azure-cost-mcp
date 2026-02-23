@@ -8,7 +8,7 @@ import { listBudgets } from '../../clients/cost-management.client.js';
 import { listBudgetsHandler } from './list-budgets.tool.js';
 
 const mockList = vi.mocked(listBudgets);
-const config = { tenantId: 't', clientId: 'c', clientSecret: 's', subscriptionId: 'sub-1' };
+const config = { subscriptionId: 'sub-1' };
 
 function makeBudget(name: string, amount: number, currentSpend: number) {
   return {
@@ -43,7 +43,7 @@ describe('listBudgetsHandler', () => {
 
   it('returns setup instructions when config is null', async () => {
     const result = await listBudgetsHandler({}, null);
-    expect(result).toContain('AZURE_TENANT_ID');
+    expect(result).toContain('AZURE_SUBSCRIPTION_ID');
   });
 
   it('returns no-budgets message when list is empty', async () => {

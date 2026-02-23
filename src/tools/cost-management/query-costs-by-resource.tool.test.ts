@@ -9,7 +9,7 @@ import { queryCostsByResourceHandler } from './query-costs-by-resource.tool.js';
 
 const mockQuery = vi.mocked(queryUsage);
 
-const config = { tenantId: 't', clientId: 'c', clientSecret: 's', subscriptionId: 'sub-1' };
+const config = { subscriptionId: 'sub-1' };
 
 describe('queryCostsByResourceHandler', () => {
   beforeEach(() => mockQuery.mockReset());
@@ -45,7 +45,7 @@ describe('queryCostsByResourceHandler', () => {
 
   it('returns setup instructions when config is null', async () => {
     const result = await queryCostsByResourceHandler({ topN: 10 }, null);
-    expect(result).toContain('AZURE_TENANT_ID');
+    expect(result).toContain('AZURE_SUBSCRIPTION_ID');
   });
 
   it('returns no-data message when rows are empty', async () => {
